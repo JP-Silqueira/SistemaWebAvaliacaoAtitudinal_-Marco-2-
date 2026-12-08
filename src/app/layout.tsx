@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
-import {
-  THEME_STORAGE_KEY,
-  ThemeProvider,
-} from "@/lib/theme/theme-provider";
+import { ANTI_FOUC_SCRIPT } from "@/lib/theme/constants";
+import { ThemeProvider } from "@/lib/theme/theme-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -15,20 +13,6 @@ export const metadata: Metadata = {
   description:
     "Sistema Web para Avaliação Atitudinal e Socioemocional na Educação Básica (BNCC, Kindbegrip/CASEL, MTSS e LGPD).",
 };
-
-const ANTI_FOUC_SCRIPT = `
-(function() {
-  try {
-    var stored = window.localStorage.getItem("${THEME_STORAGE_KEY}");
-    var theme = (stored === "light" || stored === "dark")
-      ? stored
-      : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    document.documentElement.setAttribute("data-theme", theme);
-  } catch (e) {
-    document.documentElement.setAttribute("data-theme", "light");
-  }
-})();
-`;
 
 export default function RootLayout({
   children,

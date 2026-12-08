@@ -30,15 +30,16 @@ export async function generateMetadata({
   params,
 }: StudentDetailPageProps): Promise<Metadata> {
   const { studentId } = await params;
-  const student = await getStudent(studentId);
 
-  if (!student) {
-    return { title: "Estudante não encontrado" };
+  try {
+    const student = await getStudent(studentId);
+    if (!student) {
+      return { title: "Estudante não encontrado" };
+    }
+    return { title: student.name };
+  } catch {
+    return { title: "Detalhes do estudante" };
   }
-
-  return {
-    title: student.name,
-  };
 }
 
 export default async function StudentDetailPage({

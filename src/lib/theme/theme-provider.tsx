@@ -8,9 +8,13 @@ import {
   type ReactNode,
 } from "react";
 
-export type Theme = "light" | "dark";
+import {
+  THEME_STORAGE_KEY,
+  type Theme,
+} from "@/lib/theme/constants";
 
-export const THEME_STORAGE_KEY = "eduatitude-theme";
+export type { Theme };
+export { THEME_STORAGE_KEY };
 
 type ThemeContextValue = {
   theme: Theme;

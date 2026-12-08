@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import type { Tables } from "@/types/database.types";
 import type {
@@ -77,11 +78,7 @@ export async function listStudents(): Promise<Student[]> {
   return (data ?? []).map(mapStudentRow);
 }
 
-/**
- * Consulta um único estudante pelo UUID no PostgreSQL/Supabase.
- * Retorna `null` quando o identificador não é UUID válido ou o registro não existe.
- */
-export async function getStudent(id: string): Promise<Student | null> {
+const fetchStudentById = cache(async (id: string): Promise<Student | null> => {
   if (!UUID_REGEX.test(id)) {
     return null;
   }
@@ -99,6 +96,14 @@ export async function getStudent(id: string): Promise<Student | null> {
   }
 
   return data ? mapStudentRow(data) : null;
+});
+
+/**
+ * Consulta um único estudante pelo UUID no PostgreSQL/Supabase.
+ * Retorna `null` quando o identificador não é UUID válido ou o registro não existe.
+ */
+export async function getStudent(id: string): Promise<Student | null> {
+  return fetchStudentById(id);
 }
 
 /**

@@ -158,6 +158,7 @@ SistemaWebAvaliacaoAtitudinal_Marco-2-/
 │   │   │   ├── client.ts                      # Cliente Supabase para navegador (createBrowserClient)
 │   │   │   └── server.ts                      # Cliente Supabase para servidor (createServerClient + server-only + cookies)
 │   │   ├── theme/
+│   │   │   ├── constants.ts                   # Constantes de tema e script anti-FOUC compartilhados entre SSR e cliente
 │   │   │   └── theme-provider.tsx             # Contexto ThemeProvider e hook useTheme sincronizados com data-theme
 │   │   └── utils/
 │   │       └── cn.ts                          # Utilitário cn() combinando clsx e tailwind-merge
