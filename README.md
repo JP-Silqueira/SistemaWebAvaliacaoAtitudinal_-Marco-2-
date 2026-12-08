@@ -4,7 +4,7 @@ Sistema web voltado à **Avaliação Atitudinal e Socioemocional** na Educação
 
 Este repositório corresponde ao **Marco 2 — Componentes, Banco e Visualização**, evoluindo a fundação do Marco 1 com arquitetura de rotas no App Router, design system com tokens e tema claro/escuro, banco PostgreSQL real via Supabase (migração + seed de 15 estudantes) e leitura no servidor via Server Components assíncronos.
 
-> **URL pública na Vercel:** *`<PREENCHER_APOS_DEPLOY_NA_VERCEL>`* (ex.: `https://eduatitude.vercel.app/students`)
+> **URL pública na Vercel:** https://sistema-web-avaliacao-atitudinal-ma.vercel.app
 
 ---
 
@@ -109,7 +109,7 @@ npx supabase db push
    - exibição da listagem com os 15 estudantes;
    - navegação para `/students/[studentId]` e retorno para a listagem;
    - página 404 personalizada em rotas inexistentes.
-4. Atualize o link da **URL pública na Vercel** no topo deste `README.md` (e, opcionalmente, adicione um screenshot da tela em produção).
+4. A aplicação está publicada e validada em https://sistema-web-avaliacao-atitudinal-ma.vercel.app (redirecionando `/` para `/students`).
 
 ---
 
