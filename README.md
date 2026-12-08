@@ -8,6 +8,26 @@ Este repositório corresponde ao **Marco 2 — Componentes, Banco e Visualizaç�
 
 ---
 
+## Capturas de Tela em Produção (Vercel)
+
+### Listagem de Estudantes — Desktop (1280 px, tema claro e tema escuro)
+
+![Listagem de estudantes em desktop no tema claro](./public/screenshots/students-desktop-light.png)
+
+![Listagem de estudantes em desktop no tema escuro](./public/screenshots/students-desktop-dark.png)
+
+### Detalhes do Estudante — Desktop (`<dl>` e botão voltar)
+
+![Detalhes completos do estudante em produção](./public/screenshots/student-detail-desktop.png)
+
+### Responsividade — Tablet (768 px) e Mobile (375 px)
+
+| Tablet (768 px) | Mobile (375 px) |
+| :---: | :---: |
+| ![Listagem em tablet 768px](./public/screenshots/students-tablet.png) | ![Listagem em mobile 375px](./public/screenshots/students-mobile.png) |
+
+---
+
 ## Integrantes da Equipe
 
 - Cláudio Juliano Santos Alcântara
@@ -121,6 +141,7 @@ SistemaWebAvaliacaoAtitudinal_Marco-2-/
 │   ├── diagrama_mer.md                        # Documentação complementar do MER PostgreSQL (Marco 1)
 │   └── diagrama_uml.md                        # Documentação complementar do UML (Marco 1)
 ├── public/
+│   ├── screenshots/                           # Capturas de tela da aplicação em produção (desktop, tablet e mobile)
 │   ├── uml.png                                # Diagrama UML de classes conceitual (Marco 1)
 │   ├── der.png                                # Diagrama Entidade-Relacionamento PostgreSQL (Marco 1)
 │   ├── mer.png                                # Cópia complementar do MER (Marco 1)
